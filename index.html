@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For Pushpa 💖</title>
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#2a0b2b;
+      --card:#101831cc;
+      --text:#f6f7ff;
+      --muted:#b9c1ff;
+      --accent:#ff5ca8;
+      --accent2:#5cf0ff;
+      --good:#5cff9b;
+      --warn:#ffcf5c;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 15% 20%, color-mix(in oklab, var(--accent) 20%, transparent) 0%, transparent 60%),
+        radial-gradient(900px 650px at 80% 10%, color-mix(in oklab, var(--accent2) 22%, transparent) 0%, transparent 60%),
+        radial-gradient(700px 600px at 70% 90%, color-mix(in oklab, var(--warn) 14%, transparent) 0%, transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+    .wrap{max-width:1100px; margin:0 auto; padding:28px 18px 60px}
+    header{
+      display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;
+      padding:18px 18px; border-radius: var(--radius);
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      border:1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(10px);
+    }
+    .brand{display:flex; gap:12px; align-items:center}
+    .logo{
+      width:44px; height:44px; border-radius:16px;
+      background: conic-gradient(from 220deg, var(--accent), var(--accent2), var(--warn), var(--accent));
+      box-shadow: 0 12px 30px rgba(255,92,168,.25);
+      position:relative;
+    }
+    .logo:after{
+      content:""; position:absolute; inset:10px; border-radius:12px;
+      background:rgba(10,12,24,.55);
+      border:1px solid rgba(255,255,255,.12);
+    }
+    h1{margin:0; font-size:18px; letter-spacing:.2px}
+    .sub{margin:2px 0 0; color:var(--muted); font-size:12.5px}
+    .pillbar{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+    .pill{
+      display:flex; align-items:center; gap:8px;
+      padding:8px 10px; border-radius:999px;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.10);
+      user-select:none;
+    }
+    .pill label{font-size:12px; color:var(--muted)}
+    select, input[type="text"], textarea{
+      background:rgba(0,0,0,.18);
+      color:var(--text);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:12px;
+      padding:10px 12px;
+      outline:none;
+    }
+    select{padding:8px 10px; border-radius:999px; font-size:12px}
+    button{
+      border:none; cursor:pointer; color:var(--text);
+      border-radius:14px; padding:11px 14px; font-weight:650;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.10);
+      transition:.18s transform ease, .18s filter ease, .18s background ease;
+    }
+    button:hover{transform:translateY(-1px); filter:brightness(1.05)}
+    button:active{transform:translateY(0px) scale(.99)}
+    .btn-accent{background:linear-gradient(135deg, var(--accent), #ff8bd0); border:none}
+    .btn-good{background:linear-gradient(135deg, var(--good), #2de6ff); border:none; color:#061018}
+    .btn-warn{background:linear-gradient(135deg, var(--warn), #ff7c5c); border:none; color:#1a0b07}
+    .grid{
+      display:grid; gap:14px; margin-top:14px;
+      grid-template-columns: 1.1fr .9fr;
+    }
+    @media (max-width: 920px){ .grid{grid-template-columns:1fr} }
+    .card{
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card h2{margin:0 0 10px; font-size:16px}
+    .hint{color:var(--muted); font-size:12.5px; margin-top:6px}
+    .hero{
+      display:grid; gap:12px;
+      grid-template-columns: 1fr;
+      align-content:start;
+    }
+    .big{
+      font-size:34px; line-height:1.05; margin:4px 0 2px;
+      letter-spacing:-.6px;
+    }
+    .big .name{
+      background:linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      text-shadow:0 0 30px rgba(92,240,255,.15);
+    }
+    .metaRow{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0}
+    .tag{
+      font-size:12px; color:rgba(255,255,255,.86);
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.10);
+      padding:7px 10px; border-radius:999px;
+    }
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:12px}
+    .two{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+    @media (max-width:520px){ .two{grid-template-columns:1fr} }
+    textarea{width:100%; min-height:120px; resize:vertical}
+    .preview{
+      padding:14px; border-radius:18px;
+      background:rgba(0,0,0,.18);
+      border:1px dashed rgba(255,255,255,.18);
+      white-space:pre-wrap;
+    }
+    .centerBtns{display:flex; gap:12px; justify-content:center; margin-top:14px; flex-wrap:wrap}
+    .proposalZone{
+      margin-top:14px;
+      padding:16px;
+      border-radius:22px;
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(0,0,0,.12));
+      border:1px solid rgba(255,255,255,.10);
+      position:relative;
+      overflow:hidden;
+      min-height:160px;
+    }
+    .question{
+      text-align:center;
+      font-size:26px;
+      margin:10px 0 10px;
+    }
+    .question .name{
+      background:linear-gradient(90deg, var(--accent), var(--warn));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .smallCenter{ text-align:center; color:var(--muted); font-size:13px; margin-top:6px }
+    .floating{
+      position:absolute; inset:-60px; pointer-events:none; opacity:.55;
+      background:
+        radial-gradient(18px 18px at 10% 20%, rgba(255,92,168,.35), transparent 70%),
+        radial-gradient(18px 18px at 35% 40%, rgba(92,240,255,.28), transparent 70%),
+        radial-gradient(22px 22px at 70% 25%, rgba(255,207,92,.22), transparent 70%),
+        radial-gradient(22px 22px at 80% 70%, rgba(92,255,155,.18), transparent 70%),
+        radial-gradient(18px 18px at 20% 75%, rgba(255,92,168,.18), transparent 70%);
+      filter: blur(1px);
+      animation: drift 10s ease-in-out infinite alternate;
+    }
+    @keyframes drift{ from{transform:translate3d(-10px,-6px,0)} to{transform:translate3d(12px,10px,0)} }
+
+    /* Confetti canvas */
+    canvas#confetti{
+      position:fixed; inset:0; pointer-events:none; z-index:9999;
+    }
+
+    /* Modal */
+    .modalBack{
+      position:fixed; inset:0; display:none; place-items:center; z-index:10000;
+      background:rgba(0,0,0,.55);
+      padding:18px;
+    }
+    .modal{
+      width:min(720px, 100%);
+      background:rgba(12,16,34,.92);
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:26px;
+      box-shadow: 0 30px 90px rgba(0,0,0,.6);
+      padding:18px;
+    }
+    .modalTop{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
+    .modal h3{margin:0; font-size:18px}
+    .modal p{margin:8px 0 0; color:var(--muted); line-height:1.55}
+    .modal .actions{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end; margin-top:14px}
+    .x{border-radius:999px; padding:8px 12px}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Proposal Studio</h1>
+          <div class="sub">A “VS Code style” proposal page — lots of options ✅</div>
+        </div>
+      </div>
+
+      <div class="pillbar">
+        <div class="pill">
+          <label for="themeSel">Theme</label>
+          <select id="themeSel" title="Theme">
+            <option value="midnight">Midnight</option>
+            <option value="rose">Rose</option>
+            <option value="ocean">Ocean</option>
+            <option value="sunset">Sunset</option>
+            <option value="mint">Mint</option>
+          </select>
+        </div>
+
+        <div class="pill">
+          <label for="langSel">Language</label>
+          <select id="langSel" title="Language">
+            <option value="en">English</option>
+            <option value="bn">বাংলা</option>
+            <option value="hi">Hindi</option>
+          </select>
+        </div>
+
+        <button id="musicBtn" class="btn-warn" title="Toggle music">
+          ▶ Music
+        </button>
+
+        <button id="shareBtn" title="Copy link with settings">Copy Link</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card hero">
+        <div class="floating"></div>
+
+        <div>
+          <div class="big">Akash <span class="mono">→</span> <span class="name" id="toNameBig">Pushpa</span></div>
+          <div class="hint" id="subtitleText">
+            Tonight I’m asking you the most important question of my life.
+          </div>
+          <div class="metaRow">
+            <span class="tag" id="tag1">💖 Romantic</span>
+            <span class="tag" id="tag2">✨ Soft lights</span>
+            <span class="tag" id="tag3">📸 Photo-ready</span>
+          </div>
+        </div>
+
+        <div class="two">
+          <div>
+            <div class="hint">Her name</div>
+            <input id="nameInput" type="text" value="Pushpa" />
+          </div>
+          <div>
+            <div class="hint">Your name</div>
+            <input id="fromInput" type="text" value="Akash" />
+          </div>
+        </div>
+
+        <div class="two">
+          <div>
+            <div class="hint">Mood</div>
+            <select id="moodSel">
+              <option value="romantic">Romantic</option>
+              <option value="funny">Funny</option>
+              <option value="serious">Serious</option>
+              <option value="poetic">Poetic</option>
+            </select>
+          </div>
+          <div>
+            <div class="hint">Background FX</div>
+            <select id="fxSel">
+              <option value="glow">Glow</option>
+              <option value="stars">Stars</option>
+              <option value="hearts">Hearts</option>
+              <option value="none">None</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <div class="hint">Your message (auto templates included)</div>
+          <textarea id="msg"></textarea>
+          <div class="row">
+            <button id="tplShort" class="btn-accent">Template: Short</button>
+            <button id="tplEmo">Template: Emotional</button>
+            <button id="tplCute">Template: Cute</button>
+            <button id="tplPoem">Template: Poem</button>
+          </div>
+          <div class="hint">Preview</div>
+          <div class="preview" id="preview"></div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <h2>Proposal Panel</h2>
+        <div class="hint">Press <span class="mono">YES</span> to celebrate. <span class="mono">NO</span> is… not allowed 😄</div>
+
+        <div class="proposalZone" id="proposalZone">
+          <div class="floating"></div>
+          <div class="question" id="questionText">
+            <span class="name">Pushpa</span>, will you marry me? 💍
+          </div>
+          <div class="smallCenter" id="fromText">— Akash</div>
+
+          <div class="centerBtns">
+            <button id="yesBtn" class="btn-good" style="font-size:16px; padding:12px 18px;">YES 💖</button>
+            <button id="noBtn" style="font-size:16px; padding:12px 18px;">NO 😅</button>
+          </div>
+
+          <div class="smallCenter" id="miniHint">
+            Tip: Fullscreen for the moment ✨
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:14px">
+          <button id="fsBtn" class="btn-accent">Fullscreen</button>
+          <button id="printBtn">Print</button>
+          <button id="resetBtn">Reset</button>
+        </div>
+
+        <hr style="border:none; border-top:1px solid rgba(255,255,255,.10); margin:16px 0">
+
+        <h2>Extra Options</h2>
+        <div class="hint">Countdown (optional)</div>
+        <div class="two">
+          <input id="countdownInput" type="text" placeholder="e.g. 2026-03-01 18:30" />
+          <button id="setCountdown" class="btn-warn">Set</button>
+        </div>
+        <div class="smallCenter" id="countdownText"></div>
+
+        <div style="margin-top:14px" class="hint">Photo placeholders (optional)</div>
+        <div class="two">
+          <input id="photo1" type="text" placeholder="Photo caption 1" />
+          <input id="photo2" type="text" placeholder="Photo caption 2" />
+        </div>
+        <div class="two" style="margin-top:10px">
+          <input id="photo3" type="text" placeholder="Photo caption 3" />
+          <input id="photo4" type="text" placeholder="Photo caption 4" />
+        </div>
+        <div class="hint" style="margin-top:10px">
+          (You can later add real photos by editing the HTML.)
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modalBack" id="modalBack" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modalTop">
+        <div>
+          <h3 id="modalTitle">She said YES! 💖</h3>
+          <p id="modalBody">This is your moment. Screenshot it, hug her, and celebrate.</p>
+        </div>
+        <button class="x" id="closeModal">✕</button>
+      </div>
+      <div class="actions">
+        <button id="copyMsg" class="btn-accent">Copy Message</button>
+        <button id="copyProposal" class="btn-good">Copy Proposal Text</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Helpers ----------
+    const $ = (id) => document.getElementById(id);
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const now = () => new Date().getTime();
+
+    // ---------- Theme presets ----------
+    const THEMES = {
+      midnight: { bg1:"#0b1020", bg2:"#2a0b2b", accent:"#ff5ca8", accent2:"#5cf0ff", warn:"#ffcf5c", good:"#5cff9b" },
+      rose:     { bg1:"#160a14", bg2:"#3a0b2b", accent:"#ff4f8b", accent2:"#ffd1e6", warn:"#ffc06a", good:"#a8ffcf" },
+      ocean:    { bg1:"#07121e", bg2:"#043b45", accent:"#5cf0ff", accent2:"#5cff9b", warn:"#ffd45c", good:"#7cfffd" },
+      sunset:   { bg1:"#120a22", bg2:"#4a0d12", accent:"#ff7a5c", accent2:"#ffd45c", warn:"#ff5ca8", good:"#5cffc2" },
+      mint:     { bg1:"#07161a", bg2:"#0b2a22", accent:"#5cff9b", accent2:"#5cf0ff", warn:"#ffcf5c", good:"#c7ff5c" }
+    };
+
+    // ---------- Language packs ----------
+    const L = {
+      en: {
+        subtitle: "Tonight I’m asking you the most important question of my life.",
+        tag1: "💖 Romantic", tag2:"✨ Soft lights", tag3:"📸 Photo-ready",
+        question: (name)=> `${name}, will you marry me? 💍`,
+        tip: "Tip: Fullscreen for the moment ✨",
+        modalTitle: "She said YES! 💖",
+        modalBody: "This is your moment. Screenshot it, hug her, and celebrate.",
+        musicOn: "⏸ Music", musicOff:"▶ Music",
+      },
+      bn: {
+        subtitle: "আজ আমি তোমাকে আমার জীবনের সবচেয়ে গুরুত্বপূর্ণ প্রশ্নটি করব।",
+        tag1: "💖 রোমান্টিক", tag2:"✨ সফট লাইট", tag3:"📸 ফটো রেডি",
+        question: (name)=> `${name}, তুমি কি আমাকে বিয়ে করবে? 💍`,
+        tip: "টিপ: এই মুহূর্তে ফুলস্ক্রিন করে নাও ✨",
+        modalTitle: "সে বলেছে YES! 💖",
+        modalBody: "এই মুহূর্তটা তোমাদের। স্ক্রিনশট নাও, তাকে জড়িয়ে ধরো, উদযাপন করো।",
+        musicOn: "⏸ মিউজিক", musicOff:"▶ মিউজিক",
+      },
+      hi: {
+        subtitle: "आज मैं तुमसे अपनी ज़िंदगी का सबसे ज़रूरी सवाल पूछने वाला हूँ।",
+        tag1: "💖 रोमांटिक", tag2:"✨ सॉफ्ट लाइट", tag3:"📸 फोटो-रेडी",
+        question: (name)=> `${name}, क्या तुम मुझसे शादी करोगी? 💍`,
+        tip: "टिप: इस पल के लिए फुलस्क्रीन करो ✨",
+        modalTitle: "She said YES! 💖",
+        modalBody: "ये तुम्हारा पल है। स्क्रीनशॉट लो, उसे गले लगाओ, और सेलिब्रेट करो।",
+        musicOn: "⏸ म्यूज़िक", musicOff:"▶ म्यूज़िक",
+      }
+    };
+
+    // ---------- UI elements ----------
+    const nameInput = $("nameInput");
+    const fromInput = $("fromInput");
+    const msg = $("msg");
+    const preview = $("preview");
+    const toNameBig = $("toNameBig");
+    const subtitleText = $("subtitleText");
+    const questionText = $("questionText");
+    const fromText = $("fromText");
+    const miniHint = $("miniHint");
+    const themeSel = $("themeSel");
+    const langSel = $("langSel");
+    const moodSel = $("moodSel");
+    const fxSel = $("fxSel");
+
+    // ---------- Templates ----------
+    function template(kind, lang, toName, fromName){
+      const pack = L[lang] || L.en;
+
+      const base = {
+        en: {
+          short:   `Pushpa, you make my life better every day.\nWill you marry me?`,
+          emo:     `Pushpa,\nSince you came into my life, everything feels calmer and brighter.\nYou’re my best friend and my home.\nWill you marry me?`,
+          cute:    `Pushpa,\nI’m done searching… I found my forever.\nWill you marry me?`,
+          poem:    `Pushpa,\nIn every crowd, I find your face.\nIn every storm, you’re my safe place.\nTake my hand, stay by my side—\nWill you marry me?`
+        },
+        bn: {
+          short:   `পুষ্পা, তুমি আমার জীবনটা সুন্দর করে দাও।\nতুমি কি আমাকে বিয়ে করবে?`,
+          emo:     `পুষ্পা,\nতুমি আসার পর থেকে সবকিছু আরও সুন্দর লাগে।\nতুমি আমার শান্তি, আমার প্রিয় মানুষ।\nতুমি কি আমাকে বিয়ে করবে?`,
+          cute:    `পুষ্পা,\nআর খুঁজতে হবে না… আমি আমার ‘ফরএভার’ পেয়ে গেছি।\nতুমি কি আমাকে বিয়ে করবে?`,
+          poem:    `পুষ্পা,\nতুমি থাকলেই মনটা শান্ত হয়।\nতুমি আমার পৃথিবীর সবচেয়ে সুন্দর সত্য।\nআমার হাত ধরবে, পাশে থাকবে—\nতুমি কি আমাকে বিয়ে করবে?`
+        },
+        hi: {
+          short:   `पुष्पा, तुम मेरी ज़िंदगी को हर दिन बेहतर बनाती हो।\nक्या तुम मुझसे शादी करोगी?`,
+          emo:     `पुष्पा,\nतुम्हारे आने के बाद सब कुछ ज़्यादा सुकून भरा लगता है।\nतुम मेरी बेस्ट फ्रेंड और मेरा घर हो।\nक्या तुम मुझसे शादी करोगी?`,
+          cute:    `पुष्पा,\nअब और तलाश नहीं… मेरा ‘फॉरएवर’ मिल गया।\nक्या तुम मुझसे शादी करोगी?`,
+          poem:    `पुष्पा,\nभीड़ में भी, मुझे तुम ही दिखती हो।\nतूफ़ान में भी, तुम मेरी राहत हो।\nहाथ थामो, साथ निभाओ—\nक्या तुम मुझसे शादी करोगी?`
+        }
+      };
+
+      let t = base[lang]?.[kind] || base.en[kind];
+      // Replace names if user typed custom names
+      t = t.replaceAll("Pushpa", toName).replaceAll("পুষ্পা", toName).replaceAll("पुष्पा", toName);
+
+      if(moodSel.value === "serious"){
+        t += `\n\n— ${fromName}`;
+      } else if(moodSel.value === "funny"){
+        t += (lang==="bn")
+          ? `\n\n(আর ‘না’ বলার অপশনটা তো কাজই করে না 😄)\n— ${fromName}`
+          : (lang==="hi")
+          ? `\n\n(वैसे ‘NO’ वाला बटन काम भी नहीं करता 😄)\n— ${fromName}`
+          : `\n\n(Also the “NO” button doesn’t really work 😄)\n— ${fromName}`;
+      } else if(moodSel.value === "poetic"){
+        t += `\n\n— ${fromName}`;
+      }
+      return t;
+    }
+
+    // ---------- Render ----------
+    function applyTheme(key){
+      const t = THEMES[key] || THEMES.midnight;
+      const r = document.documentElement;
+      r.style.setProperty("--bg1", t.bg1);
+      r.style.setProperty("--bg2", t.bg2);
+      r.style.setProperty("--accent", t.accent);
+      r.style.setProperty("--accent2", t.accent2);
+      r.style.setProperty("--warn", t.warn);
+      r.style.setProperty("--good", t.good);
+    }
+
+    function applyLanguage(lang){
+      const pack = L[lang] || L.en;
+      subtitleText.textContent = pack.subtitle;
+      $("tag1").textContent = pack.tag1;
+      $("tag2").textContent = pack.tag2;
+      $("tag3").textContent = pack.tag3;
+      miniHint.textContent = pack.tip;
+      $("modalTitle").textContent = pack.modalTitle;
+      $("modalBody").textContent = pack.modalBody;
+
+      $("musicBtn").textContent = isMusicOn ? pack.musicOn : pack.musicOff;
+      updateTexts();
+    }
+
+    function updateTexts(){
+      const toName = nameInput.value.trim() || "Pushpa";
+      const fromName = fromInput.value.trim() || "Akash";
+      toNameBig.textContent = toName;
+
+      const pack = L[langSel.value] || L.en;
+      questionText.innerHTML = `<span class="name">${escapeHtml(toName)}</span>, ${escapeHtml(pack.question(toName).replace(toName + ", ", ""))}`;
+      // The above keeps same sentence structure but shows name styled
+      fromText.textContent = `— ${fromName}`;
+
+      preview.textContent = msg.value || "";
+      applyFX(fxSel.value);
+    }
+
+    function escapeHtml(s){
+      return s.replace(/[&<>"']/g, (c)=>({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+      }[c]));
+    }
+
+    function applyFX(kind){
+      // Minimal FX: tweak subtitle tags to match
+      const zone = $("proposalZone");
+      zone.style.boxShadow = (kind==="none") ? "none" : "var(--shadow)";
+
+      // Add tiny background symbols (stars/hearts) using CSS text-shadow trick
+      zone.dataset.fx = kind;
+      // We'll draw extra symbols via a pseudo overlay in JS for simplicity
+      zone.querySelectorAll(".fxLayer").forEach(n=>n.remove());
+      if(kind==="none") return;
+
+      const layer = document.createElement("div");
+      layer.className = "fxLayer";
+      layer.style.position = "absolute";
+      layer.style.inset = "-20px";
+      layer.style.pointerEvents = "none";
+      layer.style.opacity = ".45";
+      layer.style.filter = "blur(.2px)";
+      const sym = kind==="stars" ? "✦" : (kind==="hearts" ? "♥" : "•");
+      let txt = "";
+      for(let i=0;i<220;i++) txt += sym + " ";
+      layer.style.fontSize = kind==="stars" ? "16px" : "18px";
+      layer.style.color = "rgba(255,255,255,.18)";
+      layer.style.transform = "rotate(-8deg)";
+      layer.textContent = txt;
+      zone.appendChild(layer);
+    }
+
+    // ---------- Confetti ----------
+    const confettiCanvas = $("confetti");
+    const ctx = confettiCanvas.getContext("2d");
+    let confettiPieces = [];
+    let confettiOn = false;
+
+    function resizeCanvas(){
+      confettiCanvas.width = window.innerWidth * devicePixelRatio;
+      confettiCanvas.height = window.innerHeight * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti(){
+      confettiPieces = [];
+      const count = 180;
+      for(let i=0;i<count;i++){
+        confettiPieces.push({
+          x: Math.random()*window.innerWidth,
+          y: -20 - Math.random()*window.innerHeight*0.3,
+          vx: -2 + Math.random()*4,
+          vy: 2 + Math.random()*6,
+          r: 3 + Math.random()*5,
+          w: 6 + Math.random()*10,
+          h: 6 + Math.random()*14,
+          rot: Math.random()*Math.PI,
+          vr: -0.2 + Math.random()*0.4,
+          life: 200 + Math.random()*120
+        });
+      }
+      confettiOn = true;
+      requestAnimationFrame(tickConfetti);
+      setTimeout(()=> confettiOn = false, 5200);
+    }
+
+    function tickConfetti(){
+      ctx.clearRect(0,0,window.innerWidth, window.innerHeight);
+      if(!confettiOn && confettiPieces.length===0) return;
+
+      confettiPieces = confettiPieces.filter(p => p.life-- > 0 && p.y < window.innerHeight + 40);
+      for(const p of confettiPieces){
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.03; // gravity
+        p.rot += p.vr;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+
+        // no fixed colors: use HSL random for each draw
+        const hue = (p.x / window.innerWidth) * 360;
+        ctx.fillStyle = `hsla(${hue}, 90%, 65%, 0.9)`;
+        ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+
+        ctx.restore();
+      }
+
+      if(confettiOn || confettiPieces.length>0) requestAnimationFrame(tickConfetti);
+    }
+
+    // ---------- Music (tiny web-audio chord loop) ----------
+    let audioCtx = null;
+    let isMusicOn = false;
+    let musicTimer = null;
+
+    function startMusic(){
+      if(isMusicOn) return;
+      isMusicOn = true;
+      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+      const playTone = (freq, dur=0.28, type="sine", gain=0.05)=>{
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = type;
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(gain, audioCtx.currentTime + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + dur);
+      };
+
+      const chords = [
+        [261.63, 329.63, 392.00], // C
+        [293.66, 369.99, 440.00], // Dm-ish
+        [329.63, 415.30, 493.88], // Em-ish
+        [349.23, 440.00, 523.25], // F
+      ];
+
+      let i = 0;
+      musicTimer = setInterval(()=>{
+        const chord = chords[i++ % chords.length];
+        chord.forEach((f, idx)=> playTone(f, 0.32, "sine", 0.03 + idx*0.01));
+        // little sparkle
+        playTone(880, 0.12, "triangle", 0.015);
+      }, 520);
+
+      applyLanguage(langSel.value);
+    }
+
+    function stopMusic(){
+      isMusicOn = false;
+      if(musicTimer) clearInterval(musicTimer);
+      musicTimer = null;
+      applyLanguage(langSel.value);
+    }
+
+    // ---------- NO button dodge ----------
+    const noBtn = $("noBtn");
+    const yesBtn = $("yesBtn");
+    const zone = $("proposalZone");
+
+    function dodge(){
+      const rect = zone.getBoundingClientRect();
+      const maxX = rect.width - noBtn.offsetWidth - 12;
+      const maxY = rect.height - noBtn.offsetHeight - 12;
+      const x = clamp(Math.random()*maxX, 12, maxX);
+      const y = clamp(Math.random()*maxY, 12, maxY);
+
+      noBtn.style.position = "absolute";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+      noBtn.style.transition = "left .12s ease, top .12s ease, transform .12s ease";
+      noBtn.style.transform = `rotate(${(-6 + Math.random()*12).toFixed(1)}deg)`;
+    }
+
+    ["mouseenter","touchstart","pointerenter","mouseover"].forEach(evt=>{
+      noBtn.addEventListener(evt, (e)=>{ e.preventDefault(); dodge(); });
+    });
+    noBtn.addEventListener("click", (e)=>{ e.preventDefault(); dodge(); });
+
+    // ---------- Modal ----------
+    const modalBack = $("modalBack");
+    const closeModal = $("closeModal");
+    function openModal(){
+      modalBack.style.display = "grid";
+    }
+    function hideModal(){
+      modalBack.style.display = "none";
+    }
+    closeModal.addEventListener("click", hideModal);
+    modalBack.addEventListener("click", (e)=>{ if(e.target === modalBack) hideModal(); });
+
+    // ---------- Countdown ----------
+    let countdownTarget = null;
+    let countdownTimer = null;
+
+    function startCountdown(targetMs){
+      countdownTarget = targetMs;
+      if(countdownTimer) clearInterval(countdownTimer);
+      countdownTimer = setInterval(renderCountdown, 250);
+      renderCountdown();
+    }
+
+    function renderCountdown(){
+      const el = $("countdownText");
+      if(!countdownTarget){ el.textContent = ""; return; }
+      const diff = countdownTarget - now();
+      if(diff <= 0){
+        el.textContent = "✨ It’s time.";
+        return;
+      }
+      const s = Math.floor(diff/1000);
+      const d = Math.floor(s/86400);
+      const h = Math.floor((s%86400)/3600);
+      const m = Math.floor((s%3600)/60);
+      const ss = s%60;
+      el.textContent = `Countdown: ${d}d ${h}h ${m}m ${ss}s`;
+    }
+
+    $("setCountdown").addEventListener("click", ()=>{
+      const raw = $("countdownInput").value.trim();
+      if(!raw){ countdownTarget=null; renderCountdown(); return; }
+      // Accept "YYYY-MM-DD HH:MM" in local time
+      const normalized = raw.replace("T"," ").replace(/\s+/g," ");
+      const [datePart, timePart="00:00"] = normalized.split(" ");
+      const [Y,M,D] = datePart.split("-").map(Number);
+      const [HH,MM] = timePart.split(":").map(Number);
+      const dt = new Date(Y, (M||1)-1, D||1, HH||0, MM||0, 0);
+      if(isNaN(dt.getTime())){
+        $("countdownText").textContent = "Invalid date format. Use: 2026-03-01 18:30";
+        return;
+      }
+      startCountdown(dt.getTime());
+    });
+
+    // ---------- Buttons ----------
+    yesBtn.addEventListener("click", ()=>{
+      launchConfetti();
+      openModal();
+    });
+
+    $("copyMsg").addEventListener("click", async ()=>{
+      try{
+        await navigator.clipboard.writeText(msg.value || "");
+        $("modalBody").textContent = "Copied your message ✅";
+      }catch{
+        $("modalBody").textContent = "Copy failed. Select the text manually.";
+      }
+    });
+
+    $("copyProposal").addEventListener("click", async ()=>{
+      const toName = nameInput.value.trim() || "Pushpa";
+      const fromName = fromInput.value.trim() || "Akash";
+      const q = (L[langSel.value] || L.en).question(toName);
+      const text = `${q}\n\n${msg.value || ""}\n\n— ${fromName}`;
+      try{
+        await navigator.clipboard.writeText(text);
+        $("modalBody").textContent = "Copied proposal text ✅";
+      }catch{
+        $("modalBody").textContent = "Copy failed. Select the text manually.";
+      }
+    });
+
+    $("fsBtn").addEventListener("click", ()=>{
+      const el = document.documentElement;
+      if(!document.fullscreenElement) el.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+
+    $("printBtn").addEventListener("click", ()=> window.print());
+
+    $("resetBtn").addEventListener("click", ()=>{
+      nameInput.value = "Pushpa";
+      fromInput.value = "Akash";
+      moodSel.value = "romantic";
+      fxSel.value = "glow";
+      themeSel.value = "midnight";
+      langSel.value = "en";
+      msg.value = "";
+      $("countdownInput").value = "";
+      countdownTarget = null;
+      renderCountdown();
+      stopMusic();
+      applyTheme("midnight");
+      applyLanguage("en");
+      updateTexts();
+      noBtn.style.position = "static";
+      noBtn.style.left = "";
+      noBtn.style.top = "";
+      noBtn.style.transform = "";
+    });
+
+    $("musicBtn").addEventListener("click", ()=>{
+      if(!isMusicOn) startMusic();
+      else stopMusic();
+    });
+
+    // ---------- Templates buttons ----------
+    function setTpl(kind){
+      const toName = nameInput.value.trim() || "Pushpa";
+      const fromName = fromInput.value.trim() || "Akash";
+      msg.value = template(kind, langSel.value, toName, fromName);
+      updateTexts();
+    }
+    $("tplShort").addEventListener("click", ()=> setTpl("short"));
+    $("tplEmo").addEventListener("click", ()=> setTpl("emo"));
+    $("tplCute").addEventListener("click", ()=> setTpl("cute"));
+    $("tplPoem").addEventListener("click", ()=> setTpl("poem"));
+
+    // ---------- Share link with settings ----------
+    $("shareBtn").addEventListener("click", async ()=>{
+      const params = new URLSearchParams({
+        to: nameInput.value.trim(),
+        from: fromInput.value.trim(),
+        lang: langSel.value,
+        theme: themeSel.value,
+        mood: moodSel.value,
+        fx: fxSel.value,
+        msg: msg.value
+      });
+      const url = location.origin + location.pathname + "?" + params.toString();
+      try{
+        await navigator.clipboard.writeText(url);
+        alert("Link copied ✅");
+      }catch{
+        prompt("Copy this link:", url);
+      }
+    });
+
+    // ---------- Sync inputs ----------
+    ["input","change"].forEach(evt=>{
+      nameInput.addEventListener(evt, updateTexts);
+      fromInput.addEventListener(evt, updateTexts);
+      msg.addEventListener(evt, updateTexts);
+      moodSel.addEventListener(evt, ()=> {
+        // If message is empty, suggest a template
+        if(!msg.value.trim()) setTpl("emo");
+        updateTexts();
+      });
+      fxSel.addEventListener(evt, updateTexts);
+    });
+
+    themeSel.addEventListener("change", ()=> {
+      applyTheme(themeSel.value);
+    });
+
+    langSel.addEventListener("change", ()=> {
+      applyLanguage(langSel.value);
+      // if message empty, set template in that language
+      if(!msg.value.trim()) setTpl("emo");
+    });
+
+    // ---------- Load from URL ----------
+    function loadFromUrl(){
+      const p = new URLSearchParams(location.search);
+      const to = p.get("to");
+      const from = p.get("from");
+      const lang = p.get("lang");
+      const theme = p.get("theme");
+      const mood = p.get("mood");
+      const fx = p.get("fx");
+      const m = p.get("msg");
+
+      if(to) nameInput.value = to;
+      if(from) fromInput.value = from;
+      if(lang && L[lang]) langSel.value = lang;
+      if(theme && THEMES[theme]) themeSel.value = theme;
+      if(mood) moodSel.value = mood;
+      if(fx) fxSel.value = fx;
+      if(m) msg.value = m;
+
+      applyTheme(themeSel.value);
+      applyLanguage(langSel.value);
+      if(!msg.value.trim()) setTpl("emo");
+      updateTexts();
+    }
+
+    // init
+    loadFromUrl();
+  </script>
+</body>
+</html>
